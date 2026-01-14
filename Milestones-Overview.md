@@ -2,7 +2,7 @@
 
 This page provides a comprehensive overview of all completed, in-progress, and planned milestones for the Forager project. Each milestone represents a significant phase of development with clear deliverables and time tracking.
 
-**Total Development Time**: ~119.5 hours across 11 major milestones
+**Total Development Time**: ~131 hours across 12 major milestones
 **Planning Accuracy**: 89% average
 **Technical Debt**: Zero ✅
 
@@ -22,11 +22,12 @@ This page provides a comprehensive overview of all completed, in-progress, and p
 | M7.1 | ✅ Complete | 10.5h | 88% | CloudKit sync foundation |
 | M7.2.1 | ✅ Complete | 1.25h | 83% | Household setup |
 | M7.2.3 | ✅ Complete | 12.25h | 82% | CloudKit hardening |
-| M7.2.2 | 🔄 In Progress | 11-12h | - | Member invitation (bug fixes) |
+| M7.2.2 | ✅ Complete | 11-12h | - | Member invitation & acceptance |
+| M7.4 | ⏭️ Skipped | 0h | - | Sync UI (unnecessary after M7.2.3) |
 
 ---
 
-## ✅ Completed Milestones (119.5 hours)
+## ✅ Completed Milestones (131 hours)
 
 ### M1: Professional Grocery Management (32 hours)
 **Timeframe**: August 2025
@@ -238,48 +239,61 @@ This page provides a comprehensive overview of all completed, in-progress, and p
 
 ---
 
-## 🔄 In Progress
-
-### M7.2.2: Member Invitation & Acceptance (11-12 hours so far)
+### M7.2.2: Member Invitation & Acceptance (11-12 hours)
 **Timeframe**: January 2026
 **GitHub Issue**: [#22](https://github.com/rfhayn/forager/issues/22)
 **Milestone**: [M7: CloudKit Sync & External TestFlight](https://github.com/rfhayn/forager/milestones)
 
-**Progress**:
+**Key Implementation**:
 - **Jan 9**: Public link sharing implementation (~8h)
   - Bypassed UICloudSharingController (broken on iOS 18.x)
   - Successfully sent invitations via ShareSheet
+  - Public link sharing with URL handling
 - **Jan 10**: Bug fixes from physical device testing (~3-4h)
-  - Fixed display name extraction (CloudKit ID hiding)
+  - Enhanced display name extraction (CloudKit ID hiding)
   - Extended sync retry from 3s → 30s (CloudKit propagation)
-  - Integrated auto-member creation
+  - Integrated auto-member creation on share acceptance
   - Added restart alert for edge cases
 
-**Status**: Bug fixes committed, ready for Device B retest
+**Bugs Discovered and Fixed**:
+1. Display names showing CloudKit IDs instead of real names
+2. 3-second sync retry insufficient for CloudKit propagation
+3. Auto-member creation missing on acceptance
+4. App requiring force-close for sync completion
 
 **Documentation**:
 - [32: Public Link Sharing](https://github.com/rfhayn/forager/blob/main/docs/m7-docs/32-m7.2.2-public-link-sharing.md) ⭐ (20.4 KB)
 - [33: Device B Bug Fixes](https://github.com/rfhayn/forager/blob/main/docs/m7-docs/33-m7.2.2-device-b-bug-fixes.md) ⭐ (19.1 KB)
+- [34: M7.2.2 Completion](https://github.com/rfhayn/forager/blob/main/docs/m7-docs/34-m7.2.2-completion-member-invitation-acceptance.md)
 
-**Next**: Retest with Device B to verify bug fixes
+**Impact**: Member invitation and acceptance working, iOS 18.x UICloudSharingController issues resolved
+
+---
+
+## 🔄 In Progress
+
+### None
+
+M7.2.2 complete. Ready to begin M7.3.1 (Rename Household - 30 min).
 
 ---
 
 ## 📅 Planned Milestones
 
-### M7: CloudKit Sync & External TestFlight (Remaining: ~8-15 hours)
+### M7: CloudKit Sync & External TestFlight (Remaining: ~18-24 hours)
 
-**M7.3: Conflict Resolution & Error Handling** (4-6 hours)
-- NSPersistentCloudKitContainer handles most conflicts automatically
-- Custom handling for edge cases
-- Error messaging and recovery patterns
+**M7.3: Household Management & Settings** (6-8 hours) 🚀 **NEXT**
+- M7.3.1: Rename Household (30 min)
+- M7.3.2: Leave Household with export (1-2h)
+- M7.3.3: Remove Member & Delete Household (2-3h)
+- M7.3.4: Storage & Sync Controls (1-2h)
 
-**M7.4: Sync UI & Polish** (3-4 hours)
-- Sync status indicators throughout app
-- Error messaging improvements
-- CloudKit settings and management
+**M7.4: Sync UI & Polish** ⏭️ **SKIPPED**
+- **Reason**: After M7.2.3 dual-store architecture, sync status UI unnecessary
+- Sync reliability sufficient without additional UI complexity
+- Direct to M7.5 for final hardening
 
-**M7.5: Architecture Hardening - UX/Service Cleanup** (8-12 hours)
+**M7.5: Architecture Hardening - UX/Service Cleanup** (8-10 hours)
 - Service ownership of saves (remove ad-hoc context.save() calls)
 - SwiftUI navigation cleanup and standardization
 - UX polish before external beta
@@ -420,7 +434,7 @@ This page provides a comprehensive overview of all completed, in-progress, and p
 
 ## 📊 Time Tracking Summary
 
-**Completed Work**: 119.5 hours
+**Completed Work**: 131 hours
 - M1: 32h
 - M2: 16.5h
 - M3: 10.5h
@@ -431,14 +445,14 @@ This page provides a comprehensive overview of all completed, in-progress, and p
 - M7.1: 10.5h
 - M7.2.1: 1.25h
 - M7.2.3: 12.25h
+- M7.2.2: 11-12h
 
-**In Progress**: 11-12 hours
-- M7.2.2: 11-12h (bug fixes complete, retest pending)
+**Skipped**: M7.4 (0 hours)
+- Sync UI unnecessary after M7.2.3 dual-store architecture
 
-**Remaining M7**: 8-15 hours
-- M7.3: 4-6h
-- M7.4: 3-4h
-- M7.5: 8-12h
+**Remaining M7**: 18-24 hours
+- M7.3: 6-8h
+- M7.5: 8-10h (M7.4 skipped)
 - M7.6: 2-3h
 - M7.7: 2-3h
 

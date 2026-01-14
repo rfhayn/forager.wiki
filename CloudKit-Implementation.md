@@ -2,8 +2,8 @@
 
 This page documents the complete CloudKit sync and household sharing implementation, including multi-device debugging, architectural decisions, and lessons learned from physical device testing.
 
-**Status**: M7.2.2 In Progress (Bug Fixes Complete, Ready for Retest)
-**Total M7 Time**: ~27 hours so far
+**Status**: M7.2.2 Complete ✅ | M7.3.1 Ready 🚀 (Rename Household)
+**Total M7 Time**: ~37 hours (M7.1: 10.5h, M7.2.1: 1.25h, M7.2.3: 12.25h, M7.2.2: 11-12h)
 **Components**: CloudKit sync, household sharing, member invitation, dual-store architecture
 
 ---
@@ -81,7 +81,7 @@ This page documents the complete CloudKit sync and household sharing implementat
 
 ---
 
-### M7.2.2: Member Invitation & Acceptance (11-12 hours so far) 🔄
+### M7.2.2: Member Invitation & Acceptance ✅ COMPLETE (11-12 hours)
 
 **The Physical Device Testing Journey**
 
@@ -277,22 +277,25 @@ enum DataScope {
 
 ## 🎯 M7 Remaining Work
 
-### M7.2.2: Member Invitation (Pending)
-- Retest Device B with bug fixes
-- Verify bi-directional sync
-- Confirm display names show correctly
-- Validate 30s sync retry
+### M7.2.2: Member Invitation ✅ COMPLETE (11-12 hours)
+- Bug fixes completed and committed
+- Display name extraction working
+- 30s sync retry implemented
+- Auto-member creation integrated
+- Public link sharing functional
 
-### M7.3: Conflict Resolution (4-6 hours)
-- NSPersistentCloudKitContainer handles most conflicts
-- May need custom handling for edge cases
+### M7.3: Household Management & Settings 🚀 READY (6-8 hours)
+- M7.3.1: Rename Household (30 min) - **NEXT**
+- M7.3.2: Leave Household with export (1-2h)
+- M7.3.3: Remove Member & Delete Household (2-3h)
+- M7.3.4: Storage & Sync Controls (1-2h)
 
-### M7.4: Sync UI & Polish (3-4 hours)
-- Sync status indicators
-- Error messaging
-- CloudKit settings
+### M7.4: Sync UI & Polish ⏭️ SKIPPED
+- **Reason**: After M7.2.3, dual-store architecture provides sufficient reliability
+- Sync UI would add complexity without meaningful value
+- Proceeding directly to M7.5
 
-### M7.5: Architecture Hardening (8-12 hours)
+### M7.5: Architecture Hardening (8-10 hours)
 - Service ownership of saves
 - SwiftUI navigation cleanup
 - UX polish before external beta
